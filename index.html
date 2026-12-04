@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Calculadora ISSS y AFP — El Salvador</title>
+
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+
+<body>
+  <div class="wrap">
+    <h1>Calculadora de ISSS y AFP — El Salvador</h1>
+    <p class="lead">Ingresa tu salario bruto y presiona “Calcular”.</p>
+
+    <div class="grid">
+      <div class="card">
+        <label for="bruto">Salario bruto (US$)</label>
+        <input id="bruto" type="number" min="0" step="0.01" value="">
+        <button class="btn" onclick="calc()">Calcular</button>
+        <button class="btn btn-reset" onclick="resetForm()">Reiniciar</button>
+        <hr>
+        <div class="stat"><span>Total descuentos</span><span id="total" class="big">$0.00</span></div>
+        <div class="stat"><span>Salario neto (sin ISR)</span><span id="neto" class="big">$0.00</span></div>
+        <p class="muted">* ISR no incluido.</p>
+      </div>
+
+      <!-- ISSS -->
+      <div id="card-isss" class="card">
+        <div class="stat">
+          <h3>ISSS</h3>
+          <span class="chip chip-isss">3% (tope $30)</span>
+        </div>
+        <p class="muted">El descuento se aplica al 3% del salario bruto hasta un máximo de $30.</p>
+        <hr>
+        <div class="stat"><b>Descuento ISSS:</b><span id="isss" class="big">$0.00</span></div>
+        <div class="stat muted"><span>Fórmula:</span><span>min(0.03 × bruto, 30)</span></div>
+      </div>
+
+      <!-- AFP -->
+      <div id="card-afp" class="card">
+        <div class="stat">
+          <h3>AFP</h3>
+          <span class="chip chip-afp">7.25%</span>
+        </div>
+        <p class="muted">Aporte del trabajador al fondo de pensiones, sin tope máximo.</p>
+        <hr>
+        <div class="stat"><b>Descuento AFP:</b><span id="afp" class="big">$0.00</span></div>
+        <div class="stat muted"><span>Fórmula:</span><span>0.0725 × bruto</span></div>
+      </div>
+    </div>
+
+    <!-- Base legal -->
+    <details open>
+      <summary>Base Legal</summary>
+      <ul>
+        <b>ISSS: <code><h3>1. Reglamento para la Aplicación del Régimen del Seguro Social)</h3></code></b>
+            <li> Art. 1.- De acuerdo al art. 186 de la constitución se establece el seguro social
+      obligatorio como una institución de derecho público, que realizará los fines de
+      seguridad social que esta ley determina. </li>
+      <li><br> Artículo 2.
+      “El Seguro Social tiene por objeto proteger a los trabajadores contra los riesgos de enfermedad, accidente común, accidente de trabajo, maternidad, invalidez, vejez y muerte.”
+→        Este artículo establece el propósito y los riesgos cubiertos por el sistema del ISSS, dentro del cual se encuentra la cotización mensual obligatoria del trabajador y del empleador.</br></li>
+      <li><br>“Para el régimen general de enfermedad y maternidad, el patrono contribuirá con el siete punto cinco por ciento (7.5%) del salario del trabajador, y el trabajador contribuirá con el tres por ciento (3%).”
+→       De este artículo se deriva la base para calcular el 3% de descuento de ISSS aplicado al empleado sobre su salario bruto mensual.
+→       En la práctica, el ISSS aplica un tope máximo de $30 mensuales, equivalente al 3% sobre una base de $1,000.</br></li>
+      <li><br>Artículo 33.
+      “Los patronos están obligados a deducir de los salarios de sus trabajadores las cuotas que a éstos correspondan y enterarlas al Instituto Salvadoreño del Seguro Social dentro de los plazos establecidos.”
+→       Este artículo fundamenta la obligación de retención por parte del empleador.</br></li><br>
+        <b>AFP: <code><h3>2. Fundamento legal — AFP</code></b></h3>
+          <li> Ley del Sistema de Ahorro para Pensiones (Decreto Legislativo N.º 927, Diario Oficial N.º 243, Tomo 333, del 23 de diciembre de 1996, reformada 2005) </li>
+      Artículo 16: establece la tasa total de cotización del 13%, distribuida en 6.25% a cargo del trabajador y 4.55% a cargo del empleador para la cuenta individual de pensiones, más 2.2% adicional que cubre el seguro de invalidez y sobrevivencia, pagado por el empleador.</br>
+     <b> <code><h3>3. Aplicación práctica en la calculadora)</h3></code></b>
+            <li> ISSS: Fórmula aplicada → ISSS = min(0.03 × SalarioBruto, 30)
+      (3% del salario, con tope de $30 según práctica de recaudación). </li>
+      <li> AFP: Fórmula aplicada → AFP = 0.0725 × SalarioBruto
+      (Tasa vigente para el trabajador según la Ley Integral del Sistema de Pensiones, Art. 16).</br></li>
+
+      </ul>
+    </details>
+  </div>
+
+  <script src="js/calculadora.js"></script>
+</body>
+</html>

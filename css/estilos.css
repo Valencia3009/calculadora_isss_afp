@@ -1,0 +1,141 @@
+:root {
+  --fondo: #fdfaf5;
+  --texto: #333;
+  --muted: #6b6b6b;
+  --card: #ffffff;
+  --accent1: #b5d5ff;
+  --accent2: #ffe6a7;
+  --accent3: #c8f7c5;
+  --shadow: rgba(0,0,0,0.08);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background-color: var(--fondo);
+  color: var(--texto);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.wrap {
+  max-width: 1100px;
+  margin: 40px auto;
+  padding: 20px;
+}
+
+h1 {
+  text-align: center;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+p.lead {
+  text-align: center;
+  color: var(--muted);
+  margin-bottom: 35px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: var(--card);
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: 0 6px 14px var(--shadow);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card.pop {
+  transform: scale(1.03);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+label {
+  font-weight: 600;
+  margin-bottom: 6px;
+  display: block;
+}
+
+input[type=number] {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  font-size: 16px;
+}
+
+input[type=number]:focus {
+  outline: none;
+  border-color: var(--accent1);
+  box-shadow: 0 0 0 3px rgba(181,213,255,0.4);
+}
+
+.btn {
+  background: linear-gradient(180deg, var(--accent1), #9fc5ff);
+  color: #fff;
+  font-weight: bold;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.btn:hover { background: #9fc5ff; }
+.btn:active { transform: translateY(1px); }
+
+.stat {
+  display: flex;
+  justify-content: space-between;
+  margin: 8px 0;
+}
+
+.big {
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.chip {
+  padding: 2px 5px;
+  border-radius: 12px;
+  font-size: 20px;
+  font-weight: 900;
+  display: inline-block;
+}
+
+.chip-isss { background: var(--accent2); }
+.chip-afp { background: var(--accent3); }
+
+hr {
+  border: none;
+  border-top: 1px solid #e5e5e5;
+  margin: 12px 0;
+}
+
+details {
+  margin-top: 25px;
+  background: var(--card);
+  padding: 18px 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 5px var(--shadow);
+}
+
+details summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: #2e2e2e;
+}
+
+ul { margin-top: 10px; }
+.muted { color: var(--muted); font-size: 14px; }
+
+.btn-reset { background: #ddd; color: #000; }
+#card-isss { border-top: 6px solid var(--accent2); }
+#card-afp { border-top: 6px solid var(--accent3); }
